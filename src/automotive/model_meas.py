@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
 import pandas as pd
 import numpy as np
+import matplotlib.pyplot as plt
 from IPython.display import display
 from sklearn.metrics import accuracy_score, roc_auc_score, average_precision_score, classification_report
-from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay
+from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay, roc_curve, RocCurveDisplay
 
 def model_measure(pipe, X_test, y_test):
     y_pred = pipe.predict(X_test)
     positive_class_index = list(pipe.classes_).index(1)
     y_pred_proba = pipe.predict_proba(X_test)[:, positive_class_index]
+    fpr, tpr, _ = roc_curve(y_test, y_pred_proba, pos_label=1)
+    roc_auc = roc_auc_score(y_test, y_pred_proba)
 
     metrics = pd.DataFrame(
         {'Wartość': [
             accuracy_score(y_test, y_pred),
-            roc_auc_score(y_test, y_pred_proba),
+            roc_auc,
             average_precision_score(y_test, y_pred_proba),
         ]},
         index=['Accuracy', 'ROC-AUC', 'Average Precision'],
@@ -38,6 +41,7 @@ def model_measure(pipe, X_test, y_test):
         'metrics': metrics,
         'classification_report': report,
         'confusion_matrix': confusion,
+        'roc_curve': {'fpr': fpr, 'tpr': tpr, 'roc_auc': roc_auc},
     }
 
 def pprint_model_measure(meas):
@@ -58,7 +62,9 @@ def pprint_model_measure(meas):
     ])
     display(clsr.style.format(precision=2).set_caption('Classification Report'))
 
-    ConfusionMatrixDisplay(np.asanyarray(meas['confusion_matrix'])).plot()
+    _, axes = plt.subplots(1, 2, figsize=(12, 5))
+    ConfusionMatrixDisplay(np.asanyarray(meas['confusion_matrix'])).plot(ax=axes[0])
+    RocCurveDisplay(**meas['roc_curve']).plot(ax=axes[1])
 
 def model_measure_compare(pipes, X_test, y_test, pipe_names=None):
     if not pipes:
@@ -99,6 +105,10 @@ def model_measure_compare(pipes, X_test, y_test, pipe_names=None):
         axis=0,
         names=['pipe', 'actual'],
     )
+
+    _, ax = plt.subplots()
+    for pipe_name, performance in performances.items():
+        RocCurveDisplay(**performance['roc_curve']).plot(ax=ax, name=pipe_name)
 
     return {
         'metrics': metrics,
