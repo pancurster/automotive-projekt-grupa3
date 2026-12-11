@@ -11,6 +11,17 @@ dependencies = [
     "numpy",
     "pandas",
     "scikit-learn",
+    "openpyxl",
+    "ipykernel",
+    "seaborn",
+    "imbalanced-learn>=0.14.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pylint",
+    "pytest",
+    "nbdime",
 ]
 
 [tool.setuptools.packages.find]
