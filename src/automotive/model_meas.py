@@ -106,7 +106,7 @@ def model_measure_compare(pipes, X_test, y_test, pipe_names=None):
         names=['pipe', 'actual'],
     )
 
-    _, ax = plt.subplots()
+    _, ax = plt.subplots(figsize=(10,10))
     for pipe_name, performance in performances.items():
         RocCurveDisplay(**performance['roc_curve']).plot(ax=ax, name=pipe_name)
 
@@ -133,3 +133,7 @@ def pprint_model_compare(compare, include=[]):
         display_metrics()
         display_clsr()
         display_cm()
+
+def print_cv_scores(cv, scores):
+    for s in scores:
+        print(f"CV {s:18s}: {cv[f'test_{s}'].mean():.4f} +/- {cv[f'test_{s}'].std():.4f}")
