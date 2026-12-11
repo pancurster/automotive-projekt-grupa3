@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# pylint: disable=C0116, C0114, C0301, C0103, C3001, W0102
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt

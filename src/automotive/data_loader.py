@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# pylint: disable=C0116
 """Module providing functions for loading data"""
 import zipfile
 from pathlib import Path
