@@ -15,6 +15,9 @@ dependencies = [
     "ipykernel",
     "seaborn",
     "imbalanced-learn>=0.14.2",
+    "matplotlib",
+    "ipython",
+    "joblib",
 ]
 
 [project.optional-dependencies]
