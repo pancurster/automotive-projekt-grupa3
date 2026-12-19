@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# pylint: disable=C0116, C0114, C0301, C0103, C3001, W0102
+# pylint: disable=C0116, C0114, C0301, C0103, C3001
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -117,18 +117,18 @@ def model_measure_compare(pipes, X_test, y_test, pipe_names=None):
         'confusion_matrix': confusion_matrix_comparison,
     }
 
-def pprint_model_compare(compare, include=[]):
+def pprint_model_compare(compare, include=None):
     display_metrics = lambda: display(compare['metrics'].style.format(precision=3).set_caption('Models Metrics'))
     display_clsr = lambda: display(compare['classification_report'].style.format(precision=3).set_caption('Classification Report'))
     display_cm = lambda: display(compare['confusion_matrix'].style.format(precision=3).set_caption('Confusion Matrix'))
 
-    if len(include) > 0:
+    if include:
         include_set = set(include)
         if any(include_set.intersection({'m','metrics'})):
             display_metrics()
         if any(include_set.intersection({'clsr','classification_report'})):
             display_clsr()
-        if any(include_set.intersection({'cm','confustion_matrix'})):
+        if any(include_set.intersection({'cm','confusion_matrix'})):
             display_cm()
     else:
         display_metrics()

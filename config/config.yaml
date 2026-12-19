@@ -1,0 +1,12 @@
+paths:
+  zip_data: data/raw/Dane automotive-20260927T094131Z-1-001.zip
+  carrier_data: data/raw/Dane automotive/CW03carrier.xlsx
+  outputs: outputs
+  tables: outputs/tables
+  figures: outputs/figures
+  models: outputs/models
+
+modeling:
+  random_state: 42
+  test_size: 0.3
+  cv_splits: 5
