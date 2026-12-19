@@ -25,10 +25,18 @@ def unzip_raw_data(zip_file_path, destination_path=None):
         extracted_files = [dst / Path(f.filename) for f in z.filelist]
         return extracted_files
 
-def load_carrier():
-    data_file_path = '../data/raw/Dane automotive/CW03carrier.xlsx'
+DEFAULT_DATA_PATH = (
+    Path(__file__).resolve().parents[2]
+    / 'data'
+    / 'raw'
+    / 'Dane automotive'
+    / 'CW03carrier.xlsx'
+)
+
+def load_carrier(data_file_path=None):
+    path = Path(data_file_path) if data_file_path is not None else DEFAULT_DATA_PATH
     df = pd.read_excel(
-        data_file_path,
+        path,
         dtype_backend='numpy_nullable',
         skiprows=[0,2],
         na_values=['-'],
