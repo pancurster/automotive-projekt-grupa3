@@ -18,6 +18,7 @@ dependencies = [
     "matplotlib",
     "ipython",
     "joblib",
+    "pyyaml",
 ]
 
 [project.optional-dependencies]

@@ -6,6 +6,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from automotive.config import load_config
+
 def unzip_raw_data(zip_file_path, destination_path=None):
     """
     Unzip archive. Return paths list of extracted files.
@@ -25,13 +27,7 @@ def unzip_raw_data(zip_file_path, destination_path=None):
         extracted_files = [dst / Path(f.filename) for f in z.filelist]
         return extracted_files
 
-DEFAULT_DATA_PATH = (
-    Path(__file__).resolve().parents[2]
-    / 'data'
-    / 'raw'
-    / 'Dane automotive'
-    / 'CW03carrier.xlsx'
-)
+DEFAULT_DATA_PATH = load_config()['paths']['carrier_data']
 
 def load_carrier(data_file_path=None):
     path = Path(data_file_path) if data_file_path is not None else DEFAULT_DATA_PATH
