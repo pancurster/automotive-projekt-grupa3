@@ -1,4 +1,4 @@
-# pylint: disable=C0114,C0116
+# pylint: disable=C0114,C0116,R0402,W0613
 import zipfile
 
 import pandas as pd
