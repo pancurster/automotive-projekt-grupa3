@@ -8,11 +8,13 @@ import pandas as pd
 
 from automotive.config import load_config
 
-def unzip_raw_data(zip_file_path, destination_path=None):
+DEFAULT_ZIP_PATH = load_config()['paths']['zip_data']
+
+def unzip_raw_data(zip_file_path=None, destination_path=None):
     """
     Unzip archive. Return paths list of extracted files.
     """
-    src = Path(zip_file_path)
+    src = Path(zip_file_path) if zip_file_path is not None else DEFAULT_ZIP_PATH
     dst = Path(destination_path) if destination_path else src.parent
 
     if not src.exists():
@@ -31,6 +33,9 @@ DEFAULT_DATA_PATH = load_config()['paths']['carrier_data']
 
 def load_carrier(data_file_path=None):
     path = Path(data_file_path) if data_file_path is not None else DEFAULT_DATA_PATH
+    if not path.exists():
+        unzip_raw_data()
+
     df = pd.read_excel(
         path,
         dtype_backend='numpy_nullable',
