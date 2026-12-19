@@ -1,6 +1,6 @@
 # automotive-projekt-grupa3
 
-Projekt grupowy z Feature Engineering. Porównujemy modele, które na podstawie pomiarów części przewidują wynik kontroli jakości.
+Projekt grupowy. Porównujemy modele, które na podstawie pomiarów części przewidują wynik kontroli jakości.
 
 ## Cel projektu
 
@@ -20,10 +20,6 @@ W notebookach porównujemy regresję logistyczną, drzewo decyzyjne, Random Fore
 
 Modele porównujemy na podstawie ROC-AUC, precision i recall dla `Reject` oraz macierzy pomyłek. Z macierzy odczytujemy, **ile odrzutów model wykrył, ile przeoczył i ile zaakceptowanych części błędnie oznaczył jako `Reject`**. Po przeliczeniu modeli na wspólnym podziale tabele porównawcze zapiszemy w `outputs/tables/`.
 
-## Porównanie z regułą tolerancji
-
-Proponowana reguła odniesienia to **„jeśli choć jeden pomiar wykracza poza dopuszczalny zakres, oznacz część jako `Reject`”**. Regułę i modele oceniamy na tym samym zbiorze testowym. Porównujemy liczbę wykrytych odrzutów, przeoczonych odrzutów i fałszywych alarmów. Dzięki temu możemy ocenić, czy model daje korzyść ponad prostą regułę.
-
 ## Pliki projektu
 
 - `notebooks/` zawiera analizę danych oraz notebooki z modelami.
@@ -32,7 +28,7 @@ Proponowana reguła odniesienia to **„jeśli choć jeden pomiar wykracza poza 
 
 Aby uruchomić analizę lokalnie, umieść arkusz w `data/raw/Dane automotive/CW03carrier.xlsx`. Wybierz kernel z projektowego `.venv` i uruchom notebook z katalogiem roboczym `notebooks/`.
 
-## Configuration
+## Konfiguracja
 
 1) `$ python -m venv .venv`
 2) `$ source .venv/bin/activate`
@@ -40,7 +36,7 @@ Aby uruchomić analizę lokalnie, umieść arkusz w `data/raw/Dane automotive/CW
 
 4) For tests/dev dependencies: `$ pip install -e ".[dev]"`
 
-## Checks
+## Testy
 
 - Run tests: `$ pytest`
 - Run Pylint: `$ pylint src/automotive tests`
